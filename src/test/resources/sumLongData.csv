@@ -1,0 +1,12 @@
+positive numbers, 2, 3, 5
+negative numbers, -5, -10, -15
+zeros, 0, 0, 0
+zero and positive, 0, 5, 5
+positive and zero, 5, 0, 5
+positive and negative, 5, -3, 2
+negative and positive, -10, 20, 10
+max long + 0, 9223372036854775807, 0, 9223372036854775807
+min long + 0, -9223372036854775808, 0, -9223372036854775808
+min long + max long, -9223372036854775808, 9223372036854775807, -1
+same positive, 7, 7, 14
+same negative, -8, -8, -16
