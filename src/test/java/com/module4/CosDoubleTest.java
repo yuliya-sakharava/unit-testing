@@ -1,17 +1,18 @@
 package com.module4;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import com.epam.tat.module4.Calculator;
 import com.epam.tat.module4.Timeout;
 import org.junit.jupiter.api.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
-public class CosDoubleTest {
+class CosDoubleTest {
+
     private Calculator calculator;
 
-    @BeforeEach
+    @BeforeAll
     void setUp() {
         calculator = new Calculator();
     }
@@ -63,4 +64,10 @@ public class CosDoubleTest {
     void tearDown(TestInfo testInfo) {
         System.out.println("Test \"" + testInfo.getDisplayName() + "\" is completed.");
     }
+
+    @AfterAll
+    void afterAll() {
+        System.out.println("CosDoubleTest class is finished.");
+    }
+
 }

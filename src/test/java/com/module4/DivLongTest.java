@@ -1,24 +1,21 @@
 package com.module4;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import com.epam.tat.module4.Calculator;
 import com.epam.tat.module4.Timeout;
 import org.junit.jupiter.api.*;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-public class DivLongTest {
+class DivLongTest {
 
     private Calculator calculator;
 
     @BeforeAll
-    void beforeAll() {
-        System.out.println("Starting DivLongTest class...");
-    }
-
-    @BeforeEach
     void setUp() {
         calculator = new Calculator();
+        System.out.println("Starting DivLongTest class...");
     }
 
     @Test
@@ -76,4 +73,5 @@ public class DivLongTest {
     void afterAll() {
         System.out.println("DivLongTest class is finished.");
     }
+
 }

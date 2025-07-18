@@ -1,18 +1,19 @@
 package com.module4;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.epam.tat.module4.Calculator;
 import com.epam.tat.module4.Timeout;
 import org.junit.jupiter.api.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
-public class SubDoubleTest {
-    private Calculator calculator;
+class SubDoubleTest {
 
-    @BeforeEach
-    void setUp() {
+    private static Calculator calculator;
+
+    @BeforeAll
+    static void setUp() {
         calculator = new Calculator();
     }
 
@@ -88,4 +89,10 @@ public class SubDoubleTest {
     void testSubWithNegativeInfinity() {
         assertEquals(Double.NEGATIVE_INFINITY, calculator.sub(Double.NEGATIVE_INFINITY, 10.0));
     }
+
+    @AfterAll
+    static void afterAll() {
+        System.out.println("SubDoubleTest class is finished.");
+    }
+
 }

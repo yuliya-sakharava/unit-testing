@@ -1,23 +1,20 @@
 package com.module4;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import com.epam.tat.module4.Calculator;
 import org.junit.jupiter.api.*;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
-public class CtgDoubleTest {
+class CtgDoubleTest {
+
     private Calculator calculator;
 
     @BeforeAll
-    void beforeAll() {
-        System.out.println("Starting CtgDoubleTest class...");
-    }
-
-    @BeforeEach
     void setUp() {
         calculator = new Calculator();
+        System.out.println("Starting CtgDoubleTest class...");
     }
 
     @Test
@@ -55,7 +52,6 @@ public class CtgDoubleTest {
         assertEquals(Double.NEGATIVE_INFINITY, calculator.ctg(Math.PI));
     }
 
-
     @AfterEach
     void tearDown(TestInfo testInfo) {
         System.out.println("Test method \"" + testInfo.getDisplayName() + "\" is completed.");
@@ -65,4 +61,5 @@ public class CtgDoubleTest {
     void afterAll() {
         System.out.println("CtgDoubleTest class is finished.");
     }
+
 }

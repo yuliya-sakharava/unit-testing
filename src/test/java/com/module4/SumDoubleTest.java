@@ -1,29 +1,24 @@
 package com.module4;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.epam.tat.module4.Calculator;
 import com.epam.tat.module4.Timeout;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.parallel.Execution;
 import org.junit.jupiter.api.parallel.ExecutionMode;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @Execution(ExecutionMode.CONCURRENT)
-public class SumDoubleTest {
+class SumDoubleTest {
 
-    private Calculator calculator = new Calculator();
+    private static Calculator calculator = new Calculator();
 
     @BeforeAll
     static void prepTest() {
-        System.out.println("\uD83D\uDD25\uD83D\uDD25\uD83D\uDD25 Starting SumDoubleTest class...");
-    }
-
-    @BeforeEach
-    void init() {
         calculator = new Calculator();
+        System.out.println("\uD83D\uDD25\uD83D\uDD25\uD83D\uDD25 Starting SumDoubleTest class...");
     }
 
     @Test
@@ -105,4 +100,5 @@ public class SumDoubleTest {
         calculator = null;
         System.out.println("\uD83D\uDD25\uD83D\uDD25\uD83D\uDD25 SumDoubleTest class is finished.");
     }
+
 }

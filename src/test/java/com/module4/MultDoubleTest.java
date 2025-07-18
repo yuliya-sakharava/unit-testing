@@ -1,40 +1,34 @@
-//() -> "Failed for inputs: " + a + " * " + b
-//lambda expression, JUnit will call () -> ... only if the test fails
-
 package com.module4;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.epam.tat.module4.Calculator;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+class MultDoubleTest {
 
-public class MultDoubleTest {
     private Calculator calculator;
 
     @BeforeAll
-    void beforeAll() {
-        System.out.println("Starting MultDoubleTest class...");
-    }
-
-    @BeforeEach
     void setUp() {
         calculator = new Calculator();
+        System.out.println("Starting MultDoubleTest class...");
     }
 
     @ParameterizedTest(name = "{index} => a={0}, b={1}, expected={2}")
     @CsvSource({
-            "2.5, 3.0, 7.0",            // 7.5 → 7.0
-            "-2.5, 3.0, -8.0",          // -7.5 → -8.0
+            "2.5, 3.0, 7.0",
+            "-2.5, 3.0, -8.0",
             "2.0, 3.0, 6.0",
             "0.0, 100.0, 0.0",
             "-0.0, -100.0, 0.0",
             "1e-308, 1e308, 0.0",
-            "1.9, 1.9, 3.0",            // 3.61 → 3.0
-            "-1.9, 1.9, -4.0"           // -3.61 → -4.0
+            "1.9, 1.9, 3.0",
+            "-1.9, 1.9, -4.0"
     })
     @DisplayName("Parameterized test for mult(double, double)")
     void testMult(double a, double b, double expected) {
@@ -67,4 +61,5 @@ public class MultDoubleTest {
     void afterAll() {
         System.out.println("MultDoubleTest class is finished.");
     }
+
 }

@@ -1,23 +1,20 @@
 package com.module4;
 
-import com.epam.tat.module4.Calculator;
-import org.junit.jupiter.api.*;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.epam.tat.module4.Calculator;
+import org.junit.jupiter.api.*;
+
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
-public class TgDoubleTest {
-    private Calculator calculator;
+class TgDoubleTest {
+
+    private static Calculator calculator;
 
     @BeforeAll
     static void beforeAll() {
-        System.out.println("Starting SqrtTest class...");
-    }
-
-    @BeforeEach
-    void setUp() {
         calculator = new Calculator();
+        System.out.println("Starting SqrtTest class...");
     }
 
     @Test
@@ -66,4 +63,5 @@ public class TgDoubleTest {
     static void afterAll() {
         System.out.println("SqrtTest class is finished.");
     }
+
 }

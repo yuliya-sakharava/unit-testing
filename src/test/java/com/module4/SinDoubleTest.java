@@ -1,18 +1,18 @@
 package com.module4;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import com.epam.tat.module4.Calculator;
 import com.epam.tat.module4.Timeout;
 import org.junit.jupiter.api.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+class SinDoubleTest {
 
-public class SinDoubleTest {
     private Calculator calculator;
 
-    @BeforeEach
+    @BeforeAll
     void setUp() {
         calculator = new Calculator();
     }
@@ -30,7 +30,6 @@ public class SinDoubleTest {
     void testSinPiOver6() {
         assertEquals(0.5, calculator.sin(Math.PI / 6), 1e-9);
     }
-
 
     @Test
     @Order(3)
@@ -65,11 +64,17 @@ public class SinDoubleTest {
     @Order(7)
     @DisplayName("Sinus of 2PI")
     void testSin2Pi() {
-        assertEquals(0.0, calculator.sin(Math.PI *2), 1e-9);
+        assertEquals(0.0, calculator.sin(Math.PI * 2), 1e-9);
     }
 
     @AfterEach
     void tearDown(TestInfo testInfo) {
         System.out.println("Test \"" + testInfo.getDisplayName() + "\" is completed.");
     }
+
+    @AfterAll
+    static void afterAll() {
+        System.out.println("SinDoubleTest class is finished.");
+    }
+
 }

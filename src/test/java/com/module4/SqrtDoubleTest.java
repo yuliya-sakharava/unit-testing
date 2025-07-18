@@ -1,22 +1,18 @@
 package com.module4;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import com.epam.tat.module4.Calculator;
 import org.junit.jupiter.api.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+class SqrtDoubleTest {
 
-public class SqrtDoubleTest {
-
-    private Calculator calculator;
+    private static Calculator calculator;
 
     @BeforeAll
-    static void beforeAll() {
-        System.out.println("Starting SqrtDoubleTest class...");
-    }
-
-    @BeforeEach
-    void setUp() {
+    static void setUp() {
         calculator = new Calculator();
+        System.out.println("Starting SqrtDoubleTest class...");
     }
 
     @Test
@@ -46,4 +42,5 @@ public class SqrtDoubleTest {
     static void afterAll() {
         System.out.println("SqrtDoubleTest class is finished.");
     }
+
 }

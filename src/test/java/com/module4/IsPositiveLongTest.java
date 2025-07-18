@@ -1,16 +1,17 @@
 package com.module4;
 
-import com.epam.tat.module4.Calculator;
-import org.junit.jupiter.api.*;
-
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.epam.tat.module4.Calculator;
+import org.junit.jupiter.api.*;
+
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-public class IsPositiveLongTest {
+class IsPositiveLongTest {
+
     private Calculator calculator;
 
-    @BeforeEach
+    @BeforeAll
     void setUp() {
         calculator = new Calculator();
     }
@@ -49,4 +50,10 @@ public class IsPositiveLongTest {
     void tearDown(TestInfo testInfo) {
         System.out.println("Test \"" + testInfo.getDisplayName() + "\" is completed.");
     }
+
+    @AfterAll
+    void afterAll() {
+        System.out.println("IsPositiveLongTest class is finished.");
+    }
+
 }

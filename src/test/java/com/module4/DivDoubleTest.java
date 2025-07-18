@@ -1,25 +1,21 @@
 package com.module4;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import com.epam.tat.module4.Calculator;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-public class DivDoubleTest {
+class DivDoubleTest {
 
     private Calculator calculator;
 
     @BeforeAll
-    void beforeAll() {
-        System.out.println("Starting DivDoubleTest class...");
-    }
-
-    @BeforeEach
     void setUp() {
         calculator = new Calculator();
+        System.out.println("Starting DivDoubleTest class...");
     }
 
     @ParameterizedTest(name = "{index} => a={0}, b={1}, expected={2}")
@@ -43,4 +39,5 @@ public class DivDoubleTest {
     void afterAll() {
         System.out.println("DivDoubleTest class is finished.");
     }
+
 }

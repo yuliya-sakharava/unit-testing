@@ -1,26 +1,22 @@
 package com.module4;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import com.epam.tat.module4.Calculator;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+class SubLongTest {
 
-public class SubLongTest {
-    private Calculator calculator;
+    private static Calculator calculator;
 
     @BeforeAll
     static void prepTest() {
-        System.out.println("Starting SubLongTest class...");
-    }
-
-    @BeforeEach
-    void init() {
         calculator = new Calculator();
+        System.out.println("Starting SubLongTest class...");
     }
 
     @ParameterizedTest(name = "{0}")
@@ -29,13 +25,9 @@ public class SubLongTest {
         assertEquals(expected, calculator.sub(a, b));
     }
 
-    @AfterEach
-    void tearDown() {
-        calculator = null;
-    }
-
     @AfterAll
     static void tearDownAll() {
         System.out.println("SubLongTest class is finished.");
     }
+
 }
